@@ -234,32 +234,26 @@ function renderLandingPage(activeLoginRole = null) {
           <p class="text-sm sm:text-base text-slate-500 mt-1">${escapeHtml(cfg.alamat || "Sistem Ujian Berbasis Komputer")}</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-2xl mb-8">
-          <button onclick="renderLandingPage('siswa')"
-            class="group p-5 rounded-2xl border-2 transition-all text-left shadow-sm ${activeLoginRole === 'siswa' ? 'border-blue-600 bg-blue-600 text-white shadow-blue-200' : 'border-slate-200 bg-white hover:border-blue-500 text-slate-800'}">
-            <div class="text-xs font-bold uppercase tracking-wider ${activeLoginRole === 'siswa' ? 'text-blue-100' : 'text-blue-600'} mb-1">Peserta Ujian</div>
-            <div class="text-lg font-extrabold">Login Siswa</div>
-            <p class="text-xs mt-1 ${activeLoginRole === 'siswa' ? 'text-blue-100' : 'text-slate-500'}">Masuk dengan akun & token ujian</p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 w-full max-w-xl mb-6">
+          <button type="button" onclick="renderLandingPage('siswa')"
+            class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition ${activeLoginRole === 'siswa' ? 'border-blue-600 bg-blue-600 text-white shadow-sm' : 'border-slate-300 bg-white hover:border-blue-500 text-slate-800'}">
+            Login Siswa
           </button>
 
-          <button onclick="renderLandingPage('guru')"
-            class="group p-5 rounded-2xl border-2 transition-all text-left shadow-sm ${activeLoginRole === 'guru' ? 'border-emerald-600 bg-emerald-600 text-white shadow-emerald-200' : 'border-slate-200 bg-white hover:border-emerald-500 text-slate-800'}">
-            <div class="text-xs font-bold uppercase tracking-wider ${activeLoginRole === 'guru' ? 'text-emerald-100' : 'text-emerald-600'} mb-1">Pendidik</div>
-            <div class="text-lg font-extrabold">Login Guru</div>
-            <p class="text-xs mt-1 ${activeLoginRole === 'guru' ? 'text-emerald-100' : 'text-slate-500'}">Kelola soal, nilai esai & sesi siswa</p>
+          <button type="button" onclick="renderLandingPage('guru')"
+            class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition ${activeLoginRole === 'guru' ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm' : 'border-slate-300 bg-white hover:border-emerald-500 text-slate-800'}">
+            Login Guru
           </button>
 
-          <button onclick="renderLandingPage('admin')"
-            class="group p-5 rounded-2xl border-2 transition-all text-left shadow-sm ${activeLoginRole === 'admin' ? 'border-slate-900 bg-slate-900 text-white shadow-slate-300' : 'border-slate-200 bg-white hover:border-slate-800 text-slate-800'}">
-            <div class="text-xs font-bold uppercase tracking-wider ${activeLoginRole === 'admin' ? 'text-slate-300' : 'text-slate-500'} mb-1">Operator</div>
-            <div class="text-lg font-extrabold">Login Admin</div>
-            <p class="text-xs mt-1 ${activeLoginRole === 'admin' ? 'text-slate-300' : 'text-slate-500'}">Pengaturan sistem, jadwal & sesi</p>
+          <button type="button" onclick="renderLandingPage('admin')"
+            class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition ${activeLoginRole === 'admin' ? 'border-slate-900 bg-slate-900 text-white shadow-sm' : 'border-slate-300 bg-white hover:border-slate-800 text-slate-800'}">
+            Login Admin
           </button>
         </div>
 
         ${activeLoginRole ? renderLoginFormCard(activeLoginRole) : `
           <div class="text-center text-xs text-slate-400">
-            Pilih salah satu peran di atas untuk masuk ke dalam sistem.
+            Pilih tombol login di atas untuk masuk ke sistem.
           </div>
         `}
       </main>
