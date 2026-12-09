@@ -1,0 +1,131 @@
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.cbt-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (max-width: 640px) {
+  .cbt-question-text {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .cbt-container {
+    max-width: 960px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .cbt-question-text {
+    font-size: 1.075rem;
+    line-height: 1.7;
+  }
+}
+
+@media (min-width: 1025px) {
+  .cbt-container {
+    max-width: 1280px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .cbt-question-text {
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+}
+
+/* Navigasi nomor soal berbentuk kotak kecil yang nyaman ditekan */
+.cbt-nav-grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr));
+}
+
+.cbt-nav-box {
+  width: 100%;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8125rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.cbt-nav-box:active {
+  transform: scale(0.94);
+}
+
+.exam-protected-area {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.exam-protected-area img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.exam-essay-input {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .no-print,
+  nav,
+  aside,
+  button,
+  #toast-container,
+  #blocking-overlay {
+    display: none !important;
+  }
+
+  .print-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  th, td {
+    border: 1px solid #333333 !important;
+    padding: 6px 8px !important;
+  }
+}

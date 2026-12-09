@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CBT Sekolah - Sistem Ujian Berbasis Komputer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+  <div id="blocking-overlay" class="fixed inset-0 z-[9999] hidden bg-slate-900/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center select-none">
+    <div class="relative w-20 h-20 mb-6">
+      <div class="absolute inset-0 rounded-full border-4 border-blue-500/30"></div>
+      <div class="absolute inset-0 rounded-full border-4 border-t-blue-400 animate-spin"></div>
+    </div>
+    <h2 id="blocking-overlay-text" class="text-xl sm:text-2xl font-bold text-white tracking-wide max-w-md leading-relaxed">
+      Silahkan menunggu Ujian akan segera dimulai
+    </h2>
+    <p class="mt-3 text-sm text-slate-400">Mohon jangan menutup atau me-refresh halaman ini.</p>
+  </div>
+
+  <div id="violation-modal" class="fixed inset-0 z-[9998] hidden bg-red-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-red-500 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-3xl font-extrabold">
+        !
+      </div>
+      <h3 class="text-xl font-extrabold text-red-700 mb-2">PERINGATAN PELANGGARAN UJIAN</h3>
+      <p id="violation-message" class="text-slate-700 text-sm sm:text-base mb-4">
+        Anda terdeteksi keluar dari mode layar penuh atau berpindah tab/aplikasi!
+      </p>
+      <div class="bg-red-50 border border-red-200 rounded-xl p-3 mb-6 text-xs sm:text-sm font-semibold text-red-800">
+        Pelanggaran tercatat: <span id="violation-counter-text">1 / 3</span>
+      </div>
+      <button id="btn-violation-ok" type="button" class="w-full py-3.5 px-6 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-lg transition">
+        OK, Kembali ke Layar Penuh
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed top-4 right-4 z-[9990] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <div id="app-root" class="min-h-screen flex flex-col">
+    <div class="flex-1 flex items-center justify-center p-6">
+      <div class="text-center">
+        <div class="w-12 h-12 mx-auto mb-4 rounded-full border-4 border-blue-600 border-t-transparent animate-spin"></div>
+        <p class="text-slate-600 font-medium">Memuat sistem CBT Sekolah...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
